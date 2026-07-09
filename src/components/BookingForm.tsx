@@ -12,75 +12,75 @@ const packageOptions = [
   "Not Sure / Need Recommendation",
 ];
 
-export default function BookingForm() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    carModel: "",
-    selectedPackage: "",
-    date: "",
-    message: "",
-  });
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
+// export default function BookingForm() {
+//   const [form, setForm] = useState({
+//     name: "",
+//     email: "",
+//     phone: "",
+//     carModel: "",
+//     selectedPackage: "",
+//     date: "",
+//     message: "",
+//   });
+  //   const [submitting, setSubmitting] = useState(false);
+  //   const [submitted, setSubmitted] = useState(false);
+  //   const [error, setError] = useState("");
+  
+  //   const handleSubmit = async (e: React.FormEvent) => {
+  //     e.preventDefault();
+  //     setSubmitting(true);
+  //     setError("");
+  
+  //     try {
+  //       const res = await fetch("/api/bookings", {
+  //         method: "POST",
+  //         headers: { "Content-Type": "application/json" },
+  //         body: JSON.stringify(form),
+  //       });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setError("");
+  //     if (!res.ok) throw new Error("Failed to submit booking");
 
-    try {
-      const res = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
+  //     setSubmitted(true);
+  //     setForm({
+  //       name: "",
+  //       email: "",
+  //       phone: "",
+  //       carModel: "",
+  //       selectedPackage: "",
+  //       date: "",
+  //       message: "",
+  //     });
+  //   } catch {
+  //     setError("Something went wrong. Please try again.");
+  //   } finally {
+  //     setSubmitting(false);
+  //   }
+  // };
 
-      if (!res.ok) throw new Error("Failed to submit booking");
-
-      setSubmitted(true);
-      setForm({
-        name: "",
-        email: "",
-        phone: "",
-        carModel: "",
-        selectedPackage: "",
-        date: "",
-        message: "",
-      });
-    } catch {
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  if (submitted) {
-    return (
-      <section id="booking" className="relative py-24 lg:py-32 section-darker">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="glass-card rounded-2xl p-12">
-            <CheckCircle className="w-16 h-16 text-gold-400 mx-auto mb-6" />
-            <h3 className="text-2xl font-bold text-white mb-3">
-              Booking Request Sent!
-            </h3>
-            <p className="text-dark-400 mb-8">
-              Thank you for your booking request. Our team will confirm your
-              appointment shortly.
-            </p>
-            <button
-              onClick={() => setSubmitted(false)}
-              className="px-8 py-3 gold-gradient text-[#0a0a0a] font-semibold rounded-lg hover:opacity-90 transition-opacity text-sm uppercase tracking-wider"
-            >
-              Book Another Slot
-            </button>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  // if (submitted) {
+  //   return (
+  //     <section id="booking" className="relative py-24 lg:py-32 section-darker">
+  //       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+  //         <div className="glass-card rounded-2xl p-12">
+  //           <CheckCircle className="w-16 h-16 text-gold-400 mx-auto mb-6" />
+  //           <h3 className="text-2xl font-bold text-white mb-3">
+  //             Booking Request Sent!
+  //           </h3>
+  //           <p className="text-dark-400 mb-8">
+  //             Thank you for your booking request. Our team will confirm your
+  //             appointment shortly.
+  //           </p>
+  //           <button
+  //             onClick={() => setSubmitted(false)}
+  //             className="px-8 py-3 gold-gradient text-[#0a0a0a] font-semibold rounded-lg hover:opacity-90 transition-opacity text-sm uppercase tracking-wider"
+  //           >
+  //             Book Another Slot
+  //           </button>
+  //         </div>
+  //       </div>
+  //     </section>
+  //   );
+  // }
 
   return (
     <section id="booking" className="relative py-24 lg:py-32 section-darker">
